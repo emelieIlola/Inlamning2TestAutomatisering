@@ -35,9 +35,9 @@ public class MyStepdefs {
         }
     }
 
-    @And("the user is on the registration page")
-    public void theUserIsOnTheRegistrationPage() {
-        driver.get("file:///C:/Users/Emelie%20Ilola/Documents/Mjukvarutestare/Testautomatisering%20ocg%20programmering/Register/Register.html");
+    @And("the user is on the registration page {string}")
+    public void theUserIsOnTheRegistrationPage(String webPage) {
+        driver.get(webPage);
     }
 
     @When("the user sign in date of birth {string}")
@@ -107,16 +107,20 @@ public class MyStepdefs {
     @Then("the user gets the warning for {string} with message {string}")
     public void theUserGetsTheWarningForWithMessage(String field, String text) {
         String expected = text;
-        String actual = "";
 
-        if (field.equals("lastname")) {
-            actual = driver.findElement(By.cssSelector("[data-valmsg-for='Surname']")).getText();
-        } else if (field.equals("password")) {
-            actual = driver.findElement(By.cssSelector("[data-valmsg-for='ConfirmPassword']")).getText();
-        } else if (field.equals("termsAndCondition")) {
-            actual = driver.findElement(By.cssSelector("[data-valmsg-for='TermsAccept']")).getText();
-        }
+        WebElement message = driver.findElement(By.cssSelector("[generated='true']"));
+        message.getText();
+        String actual = message.getText();
         System.out.println(actual);
+
+//        if (field.equals("lastname")) {
+//            actual = driver.findElement(By.cssSelector("[data-valmsg-for='Surname']")).getText();
+//        } else if (field.equals("password")) {
+//            actual = driver.findElement(By.cssSelector("[data-valmsg-for='ConfirmPassword']")).getText();
+//        } else if (field.equals("termsAndCondition")) {
+//            actual = driver.findElement(By.cssSelector("[data-valmsg-for='TermsAccept']")).getText();
+//        }
+
         assertEquals(expected, actual);
     }
 
@@ -132,5 +136,6 @@ private static void click(WebDriver driver, By by) {
     element.click();
 
 }
+
 }
 
