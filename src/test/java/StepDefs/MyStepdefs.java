@@ -92,6 +92,18 @@ public class MyStepdefs {
         System.out.println(actual);
         assertEquals(expected, actual);
     }
+    @And("the user chooses to {string} the terms and condition")
+    public void theUserChoosesToTheTermsAndCondition(String choice) {
+        if (choice.equalsIgnoreCase("accepts")){
+            click(driver, By.cssSelector("[for='sign_up_25']"));
+            click(driver, By.cssSelector("[for='sign_up_26']"));
+            click(driver, By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
+        }
+        if (choice.equalsIgnoreCase("not accept")){
+            click(driver, By.cssSelector("[for='sign_up_26']"));
+            click(driver, By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
+        }
+    }
 
     @And("the user does not accepts all terms and conditions")
     public void theUserDoesNotAcceptsAllTermsAndConditions() {
@@ -136,6 +148,7 @@ private static void click(WebDriver driver, By by) {
     element.click();
 
 }
+
 
 }
 
