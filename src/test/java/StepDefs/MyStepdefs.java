@@ -58,38 +58,22 @@ public class MyStepdefs {
     }
 
     @And("the user enters password {string} and confirms password {string}")
-    public void theUserEntersPasswordAndConfirmsPassword(String password, String confirmedPassword) throws InterruptedException {
+    public void theUserEntersPasswordAndConfirmsPassword(String password, String confirmedPassword){
         driver.findElement(By.cssSelector("[name='Password']")).sendKeys(password);
         driver.findElement(By.cssSelector("[name='ConfirmPassword']")).sendKeys(confirmedPassword);
-        Thread.sleep(1000);
-    }
-
-    @And("the user accepts all terms and conditions")
-    public void theUserAcceptsAllTermsAndConditions() {
-        click(driver, By.cssSelector("[for='sign_up_25']"));
-//        WebElement termsAndCondition = driver.findElement(By.cssSelector("[for='sign_up_25']"));
-//        termsAndCondition.click();
-        click(driver, By.cssSelector("[for='sign_up_26']"));
-//        WebElement over18 = driver.findElement(By.cssSelector("[for='sign_up_26']"));
-//        over18.click();
-        click(driver, By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
-//        WebElement ethicsAndConducts = driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
-//        ethicsAndConducts.click();
-
     }
 
     @And("the user clicks on {string}")
     public void theUserClicksOn(String buttonName) {
         if (buttonName.equalsIgnoreCase("confirm and join")) {
            click(driver,By.cssSelector("[name='join']") );
-           // driver.findElement(By.cssSelector("[name='join']")).click();
         }
     }
 
     @Then("the user get the title {string}")
     public void theUserGetTheTitle(String expected) {
         String actual = driver.findElement(By.cssSelector("[class='btn red  margin-bottom-20']")).getText();
-        System.out.println(actual);
+        //System.out.println(actual);
         assertEquals(expected, actual);
     }
     @And("the user chooses to {string} the terms and condition")
@@ -105,17 +89,6 @@ public class MyStepdefs {
         }
     }
 
-    @And("the user does not accepts all terms and conditions")
-    public void theUserDoesNotAcceptsAllTermsAndConditions() {
-
-        click(driver, By.cssSelector("[for='sign_up_26']"));
-//        WebElement over18 = driver.findElement(By.cssSelector("[for='sign_up_26']"));
-//        over18.click();
-        click(driver, By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
-//        WebElement ethicsAndConducts = driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
-//        ethicsAndConducts.click();
-    }
-
     @Then("the user gets the warning for {string} with message {string}")
     public void theUserGetsTheWarningForWithMessage(String field, String text) {
         String expected = text;
@@ -123,7 +96,7 @@ public class MyStepdefs {
         WebElement message = driver.findElement(By.cssSelector("[generated='true']"));
         message.getText();
         String actual = message.getText();
-        System.out.println(actual);
+        //System.out.println(actual);
 
 //        if (field.equals("lastname")) {
 //            actual = driver.findElement(By.cssSelector("[data-valmsg-for='Surname']")).getText();
